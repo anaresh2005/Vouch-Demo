@@ -9,7 +9,7 @@ interface DemoAuthContextType {
 
 const DemoAuthContext = createContext<DemoAuthContextType | undefined>(undefined);
 
-const DEMO_PASSWORD = 'Investor';
+const DEMO_PASSWORD = 'vouchdemo';
 const STORAGE_KEY = 'vouch_demo_authenticated';
 
 export function DemoAuthProvider({ children }: { children: ReactNode }) {
