@@ -43,12 +43,12 @@ function useCyclingPlatform() {
 const LONGEST_NAME = PLATFORM_ORDER.map((id) => PLATFORMS[id].name).sort((a, b) => b.length - a.length)[0];
 
 /**
- * The Vouch logo set like a word in a line of text (Figma, Secondary callouts, December 1): as tall
- * as the text's capitals, so its lowercase letters match the text's x-height, sitting on the
- * baseline, with ordinary spaces either side.
+ * The Vouch logo set like a word in a line of text (Figma, Secondary callouts, December 1): 10%
+ * taller than the text's capitals (0.8em), so it reads at the same size as the words around it and
+ * stands out a little, sitting on the baseline with ordinary spaces either side.
  */
 function InlineLogo({ src }: { src: string }) {
-  return <img src={src} alt="Vouch" className="inline-block h-[0.727em] w-auto align-baseline" />;
+  return <img src={src} alt="Vouch" className="inline-block h-[0.8em] w-auto align-baseline" />;
 }
 
 /** The platform name, last on the line, in a slot as wide as the longest name so nothing moves. */
