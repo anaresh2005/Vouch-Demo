@@ -109,7 +109,7 @@ Build command: `npm run build` · Output: `dist/`.
 
 `/` is a password gate (stored in `sessionStorage`) that leads to the store at `/store`. Store pages live
 under `/store` (`/store/products/everyday-bottle`, `/store/cart`, `/store/checkout`, …); Mobile frames the
-same page at `/frame/store/…` in a 390 × 844 phone drawn in CSS. The dashboard is at `/dashboard`.
+same page at `/frame/store/…` in a 393 × 852 phone drawn in CSS. The dashboard is at `/dashboard`.
 Old `/checkout` links redirect to `/store`.
 
 ## Post to Pay discounts

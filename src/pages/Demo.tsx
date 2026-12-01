@@ -75,9 +75,9 @@ export default function Demo({ view }: { view: View }) {
   );
 }
 
-// The store at a real 390px viewport (the width Figma's mobile designs use), so its own mobile
-// layout applies. It opens on the page the desktop view was showing, and as the shopper moves
-// around inside it the demo's address follows.
+// The store at a real 393px viewport (iPhone 15/16, the width Figma's mobile designs use), so its
+// own mobile layout applies. It opens on the page the desktop view was showing, and as the shopper
+// moves around inside it the demo's address follows.
 function StoreFrame() {
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
@@ -89,7 +89,7 @@ function StoreFrame() {
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [navigate]);
-  return <iframe src={src} title="Harbor & Pine on mobile" className="block h-[797px] w-[390px] border-0" />;
+  return <iframe src={src} title="Harbor & Pine on mobile" className="block h-[805px] w-[393px] border-0" />;
 }
 
 function Segmented<T extends string>({ label, value, onChange, options, className }: {
@@ -121,7 +121,7 @@ function Segmented<T extends string>({ label, value, onChange, options, classNam
   );
 }
 
-// A phone drawn in CSS (sharp at any screen density): a 390 × 844 screen (iPhone 12–14) with a status bar.
+// A phone drawn in CSS (sharp at any screen density): a 393 × 852 screen (iPhone 15/16) with a status bar.
 function Phone({ children }: { children: ReactNode }) {
   return (
     <div className="relative rounded-[60px] bg-[#1b1b1f] p-3 shadow-[0_0_0_1px_#3a3a40]">
@@ -129,7 +129,7 @@ function Phone({ children }: { children: ReactNode }) {
       <span className="absolute -left-[3px] top-[176px] h-14 w-[3px] rounded-l bg-[#2a2a2e]" aria-hidden="true" />
       <span className="absolute -left-[3px] top-[244px] h-14 w-[3px] rounded-l bg-[#2a2a2e]" aria-hidden="true" />
       <span className="absolute -right-[3px] top-[200px] h-20 w-[3px] rounded-r bg-[#2a2a2e]" aria-hidden="true" />
-      <div className="flex h-[844px] w-[390px] flex-col overflow-hidden rounded-[48px] bg-[#121212]">
+      <div className="flex h-[852px] w-[393px] flex-col overflow-hidden rounded-[48px] bg-[#121212]">
         <div className="relative flex h-[47px] shrink-0 items-center justify-between px-8 text-[15px] font-semibold text-white" aria-hidden="true">
           <span>9:41</span>
           <span className="absolute left-1/2 top-[11px] h-[30px] w-[110px] -translate-x-1/2 rounded-full bg-black" />
