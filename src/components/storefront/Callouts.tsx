@@ -43,44 +43,55 @@ function useCyclingPlatform() {
 const LONGEST_NAME = PLATFORM_ORDER.map((id) => PLATFORMS[id].name).sort((a, b) => b.length - a.length)[0];
 
 /**
- * "Up to 100% OFF if you post on Instagram vouch" under a price, like Shop Pay's installments line.
- * The whole line is the link: it turns periwinkle on hover, and opens the popup. After the shopper
- * qualifies it shows their discount and price instead.
+ * The Vouch logo set like a word in a line of text (Figma, Secondary callouts, December 1): as tall
+ * as the text's capitals, so its lowercase letters match the text's x-height, sitting on the
+ * baseline, with ordinary spaces either side.
+ */
+function InlineLogo({ src }: { src: string }) {
+  return <img src={src} alt="Vouch" className="inline-block h-[0.727em] w-auto align-baseline" />;
+}
+
+/** The platform name, last on the line, in a slot as wide as the longest name so nothing moves. */
+function PlatformSlot({ platform, visible, announce }: { platform: SocialPlatform; visible: boolean; announce?: string }) {
+  return (
+    <span className="relative inline-block whitespace-nowrap text-left font-medium">
+      <span className="invisible" aria-hidden="true">{LONGEST_NAME}</span>
+      <span
+        className="absolute left-0 top-0 transition-opacity ease-in-out"
+        style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
+        aria-hidden={announce ? true : undefined}
+      >
+        {PLATFORMS[platform].name}
+      </span>
+      {announce && <span className="sr-only">{announce}</span>}
+    </span>
+  );
+}
+
+/**
+ * "Up to 100% OFF with vouch if you post on Instagram" under a price or the cart total, like Shop
+ * Pay's installments line. The whole line is the link: it turns periwinkle on hover, and opens the
+ * popup. After the shopper qualifies it shows their discount and price instead.
  */
 export function VouchLine({ priceCents, scope }: { priceCents: number; scope: string }) {
   const { account, percent } = useVouchAccount();
   const { platform, visible } = useCyclingPlatform();
   const names = PLATFORM_ORDER.map((id) => PLATFORMS[id].name).join(', ');
+  const link = 'group mt-2 text-left text-sm leading-5 text-[#121212] transition-colors hover:text-[#4a54e2] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4a54e2]/40';
 
+  if (account && percent !== null) {
+    return (
+      <button type="button" onClick={() => openVouchPopup(scope)} className={`${link} flex flex-wrap items-center gap-x-1.5 gap-y-0.5`}>
+        <PlatformMark platform={account.platform} size={14} />
+        <span><span className="font-medium">{percent}% OFF</span> unlocked: your price {money(Math.round(priceCents * (100 - percent) / 100))}</span>
+        <img src={logoGradient} alt="Vouch" className="h-3 w-auto" />
+      </button>
+    );
+  }
   return (
-    <button
-      type="button"
-      onClick={() => openVouchPopup(scope)}
-      className="group mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-left text-sm leading-5 text-[#121212] transition-colors hover:text-[#4a54e2] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4a54e2]/40"
-    >
-      {account && percent !== null ? (
-        <>
-          <PlatformMark platform={account.platform} size={14} />
-          <span><span className="font-medium">{percent}% OFF</span> unlocked: your price {money(Math.round(priceCents * (100 - percent) / 100))}</span>
-        </>
-      ) : (
-        <span className="inline-flex items-baseline gap-1">
-          <span>Up to 100% OFF if you post on</span>
-          {/* A fixed slot as wide as the longest name, so nothing else moves as the names change. */}
-          <span className="relative inline-block font-medium">
-            <span className="invisible" aria-hidden="true">{LONGEST_NAME}</span>
-            <span
-              className="absolute left-0 top-0 whitespace-nowrap transition-opacity ease-in-out"
-              style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
-              aria-hidden="true"
-            >
-              {PLATFORMS[platform].name}
-            </span>
-            <span className="sr-only">{names}</span>
-          </span>
-        </span>
-      )}
-      <img src={logoGradient} alt="Vouch" className="h-3 w-auto" />
+    <button type="button" onClick={() => openVouchPopup(scope)} className={`${link} block`}>
+      Up to 100% OFF with <InlineLogo src={logoGradient} /> if you post on{' '}
+      <PlatformSlot platform={platform} visible={visible} announce={names} />
     </button>
   );
 }
@@ -89,27 +100,15 @@ export function VouchLine({ priceCents, scope }: { priceCents: number; scope: st
  * The top-strip slide: one slide in the store's announcement bar, in the bar's colors and font. It
  * follows the same clock as the button and the line under the price (Henry, December 1): it appears
  * on the platform they show (or, mid-swap, the one they're changing to) and changes with them. The
- * name sits in a fixed slot as wide as the longest name, so the centered line doesn't move.
+ * name comes last, in a fixed slot, so the centered line doesn't move.
  */
 export function TopStripSlide({ scope, tone = 'dark' }: { scope: string; tone?: 'dark' | 'light' }) {
   const { platform, visible } = useCyclingPlatform();
   return (
-    <button type="button" onClick={() => openVouchPopup(scope)} className="inline-flex items-center gap-1.5 hover:underline">
-      <span>
-        Up to 100% OFF if you post about your purchase on{' '}
-        <span className="relative inline-block text-left font-medium">
-          <span className="invisible" aria-hidden="true">{LONGEST_NAME}</span>
-          <span
-            className="absolute left-0 top-0 whitespace-nowrap transition-opacity ease-in-out"
-            style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
-          >
-            {PLATFORMS[platform].name}
-          </span>
-        </span>
-      </span>
+    <button type="button" onClick={() => openVouchPopup(scope)} className="hover:underline">
       {/* White on a dark bar, the gradient logo on a light one, as in Figma. */}
-      <img src={tone === 'dark' ? logoWhite : logoGradient} alt="Vouch" className="h-[11px] w-auto" />
-      <span aria-hidden="true">→</span>
+      Up to 100% OFF with <InlineLogo src={tone === 'dark' ? logoWhite : logoGradient} /> if you post about your purchase on{' '}
+      <PlatformSlot platform={platform} visible={visible} /> <span aria-hidden="true">→</span>
     </button>
   );
 }
