@@ -32,8 +32,9 @@ Roadmap features mocked in the demo:
   (for visitors from a social app; "Show the popup now" in the settings opens it). The thank-you page
   block is left out for now. Defaults: everything on except the popup
   (`src/lib/demoSettings.ts`). The line under the price, the top strip and the button's icon change
-  platform together, on one clock; the strip appears on whatever platform the button shows. Platform
-  names sit in fixed-width slots, so the text around them doesn't move. The footer shows the standard Shopify payment icons beside the badge.
+  platform together, on one clock; the strip appears on whatever platform the button shows. The platform
+  name comes last, in a fixed-width slot, and the Vouch logo sits inline like a word ("Up to 100% OFF
+  with vouch if you post on Instagram"), as in Figma. The footer shows the standard Shopify payment icons beside the badge.
 - **Checkout hand-off.** Where the live product sends the shopper to Shopify checkout to enter their card
   (Check out, or Continue to payment at checkout, inside the panel), the demo ends: the button is shown but
   disabled, and a "Demo only" note explains the hand-off. The store's own checkout page has its card
@@ -108,7 +109,7 @@ Build command: `npm run build` · Output: `dist/`.
 
 `/` is a password gate (stored in `sessionStorage`) that leads to the store at `/store`. Store pages live
 under `/store` (`/store/products/everyday-bottle`, `/store/cart`, `/store/checkout`, …); Mobile frames the
-same page at `/frame/store/…` in a 375 × 812 phone drawn in CSS. The dashboard is at `/dashboard`.
+same page at `/frame/store/…` in a 390 × 844 phone drawn in CSS. The dashboard is at `/dashboard`.
 Old `/checkout` links redirect to `/store`.
 
 ## Post to Pay discounts
