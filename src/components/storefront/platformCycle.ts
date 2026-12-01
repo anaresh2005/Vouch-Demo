@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react';
 
-// One clock for the button's icon and the line under the price, so they always show the same
-// platform and change at the same moment. (The top strip runs its own short sequence; see Callouts.)
+// One clock for the button's icon, the line under the price and the top strip, so they always show
+// the same platform and change at the same moment. The tick moves on as the button's swap begins, so
+// anything that appears mid-swap shows the platform the button is changing to.
 // Henry's timing, November 15: hold 2.5 s, swap 450 ms. The clock counts from a fixed point in time,
 // so the store in the phone frame stays in step too. Reduced motion holds the first platform.
 export const HOLD_MS = 2500;
@@ -40,5 +41,6 @@ const still = () => () => {};
 /** A number that goes up by one each time the platforms change; use `tick % count` for the platform. */
 export function usePlatformTick(): number {
   const reduced = reducedMotion();
-  return useSyncExternalStore(reduced ? still : subscribe, () => (reduced ? 0 : tick));
+  // With no one subscribed yet the stored tick may be old, so read the clock directly.
+  return useSyncExternalStore(reduced ? still : subscribe, () => (reduced ? 0 : listeners.size ? tick : now()));
 }
