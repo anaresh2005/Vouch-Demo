@@ -250,9 +250,9 @@ export function PostToPay({ placement, priceCents, item, lines, embedded }: Prop
                     <Tip label="Key terms" id="vouch-key-terms">
                       <strong>Key terms</strong>
                       <ol>
-                        <li>Pay the discounted price today.</li>
-                        <li>Post the product on your account before the deadline.</li>
-                        <li>If you don’t post in time, the discount is dropped and the rest of your order total is charged.</li>
+                        <li>Pay part of the price today.</li>
+                        <li>Post about your order within your posting window after it arrives.</li>
+                        <li>If you don’t post in time, the rest of the price of your Post to Pay items, plus tax, is charged.</li>
                         <li>You’ll see the full terms before you pay.</li>
                       </ol>
                     </Tip>
@@ -381,7 +381,7 @@ export function PostToPay({ placement, priceCents, item, lines, embedded }: Prop
                     <label className="vouch-proof__consent">
                       <input type="checkbox" name="accepted" required />
                       <span>
-                        I agree to the{' '}
+                        I have read and agree to the{' '}
                         <button
                           type="button"
                           className="vouch-proof__terms-link"
@@ -390,7 +390,7 @@ export function PostToPay({ placement, priceCents, item, lines, embedded }: Prop
                           onClick={(event) => { event.preventDefault(); setTermsOpen((value) => !value); }}
                         >
                           Post to Pay Terms
-                        </button>{' '}
+                        </button>.{' '}
                         <span className="vouch-proof__required" aria-hidden="true">*</span>
                       </span>
                     </label>
